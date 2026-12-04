@@ -15,9 +15,11 @@ class Solution:
         # Initialize w = zeros, b = 0
         # return (np.round(w, 5), round(b, 5))
 
-        w = np.zeros(shape = (len(X[0]),))
+        n = X.shape[0]
 
-        b = 0
+        w = np.zeros(X.shape[1])
+
+        b = 0.0
 
         for _ in range(epochs):
 
@@ -25,9 +27,9 @@ class Solution:
 
             error = y_hat - y
 
-            dw = (2.0/len(X)) * ( X.T @ error )
+            dw = (2.0/n) * ( X.T @ error )
 
-            db = (2.0/len(X)) * np.sum(error)
+            db = (2.0/n) * np.sum(error)
 
             w = w - lr*dw
 
